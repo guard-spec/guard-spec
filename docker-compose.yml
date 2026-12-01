@@ -284,7 +284,7 @@ services:
   # password is required: whoever can write to it can mark content as clean.
   scan-cache:
     profiles: [scan-cache]
-    image: valkey/valkey:8.1.4-alpine@sha256:e706d1213aaba6896c162bb6a3a9e1894e1a435f28f8f856d14fab2e10aa098b
+    image: valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
     entrypoint:
       - /bin/sh
       - -c
