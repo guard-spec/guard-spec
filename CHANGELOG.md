@@ -9,6 +9,13 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 ## [Unreleased]
 
+### Security
+
+- **Gateway image: glibc 2.44 fixes** (RF-4717b704): chainguard/glibc-dynamic at a newer digest, without
+  CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 (medium), CVE-2026-100290 and CVE-2026-126765 (low).
+- **Admin UI build tools** (development only, not shipped): minimatch 11.0.9 (CVE-2026-140008), glob 14.0.6
+  (CVE-2026-137196), cross-spawn 7.1.0 (CVE-2026-137199, Windows only).
+
 ### Documentation
 
 - **v8g's limit on poisoned tool descriptions is stated** on its model card and in docs/models EN/VI (RF-943afc53):
