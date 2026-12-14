@@ -53,7 +53,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 # 24.04, by digest of the multi-arch index (Dependabot bumps it). It sets
 # NVIDIA_VISIBLE_DEVICES=all and NVIDIA_DRIVER_CAPABILITIES=compute,utility,
 # so the NVIDIA runtime mounts the driver and nvidia-smi.
-FROM nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04@sha256:070f8f2672df1b05b84c0409a5fd1d54ddfd646e5b9d8dee7878131271b563fc
+FROM nvidia/cuda:13.5.1-cudnn-runtime-ubuntu24.04@sha256:a655819abc3a2bc27eeecc98cab0afb8f0bcca70bdf4a2fdad47d91430d740dc
 
 # ONNX Runtime GPU (MIT): libonnxruntime.so and its CUDA provider, which it
 # loads from the same directory. Loaded by internal/onnx via dlopen.
