@@ -15,6 +15,11 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
   CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 (medium), CVE-2026-100290 and CVE-2026-126765 (low).
 - **Admin UI build tools** (development only, not shipped): minimatch 11.0.9 (CVE-2026-140008), glob 14.0.6
   (CVE-2026-137196), cross-spawn 7.1.0 (CVE-2026-137199, Windows only).
+- **Go 1.26.12 and golang.org/x/net v0.64.0** (RF-b7ffbddf) in every binary and image: CVE-2026-97044,
+  CVE-2026-97047, CVE-2026-97048 (high), CVE-2026-97049 (medium), CVE-2026-97053 (low) in net/http, mime and
+  IDNA handling. golang.org/x/crypto moves to v0.60.0 with it.
+- **Training and benchmark tools**: filelock 4.3.0 (30 CVEs, 5 medium, in lock handling; not shipped).
+- **Admin UI build tools**: cross-spawn 7.1.1 (CVE-2026-137197), minimatch 11.0.10 (CVE-2026-141514).
 
 ### Documentation
 
