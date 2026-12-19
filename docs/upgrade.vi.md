@@ -101,6 +101,8 @@ curl -s localhost:8080/readyz | jq .detector        # 6. or https://<GATEWAY_HOS
   nó trước khi gateway khởi động (với `DETECTOR_REQUIRE_ML=true`, mặc định
   của production, một lần tải lỗi sẽ dừng `up` trước khi gateway mới khởi
   động). Khi đã ghim `L2_MODEL` / `L3_MODEL`, gateway giữ phiên bản đã ghim.
+- **v0.11.1 là bản vá bảo mật** (Go 1.26.12, golang.org/x/net v0.64.0, glibc đã vá trong image gateway). Không có
+  migration, không đổi cấu hình.
 - **v0.11.0 đổi classifier khuyến nghị từ v8e sang v8g.**
   - `models-init` tải v8g trước khi gateway khởi động.
   - Gateway không chạy `models-init` vẫn dùng bản mặc định cũ mới nhất đã cài (v8e, nếu không có thì v3b), kèm cảnh

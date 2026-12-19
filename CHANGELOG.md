@@ -9,12 +9,27 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-19
+
+A security patch: the gateway and control-plane images are rebuilt with Go 1.26.12, golang.org/x/net v0.64.0 and a
+patched glibc. Detection, models and configuration are unchanged.
+
+### Upgrade notes
+
+- Pull the 0.11.1 images and restart, as for any release ([docs/upgrade.md](docs/upgrade.md)). No migration, no
+  configuration change; the default classifier stays v8g.
+
 ### Security
 
+- **Go 1.26.12 and golang.org/x/net v0.64.0** in every binary and image (RF-b7ffbddf): CVE-2026-97044,
+  CVE-2026-97047, CVE-2026-97048 (high), CVE-2026-97049 (medium), CVE-2026-97053 (low) in net/http, mime and IDNA
+  handling. golang.org/x/crypto moves to v0.60.0 with it.
 - **Gateway image: glibc 2.44 fixes** (RF-4717b704): chainguard/glibc-dynamic at a newer digest, without
-  CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 (medium), CVE-2026-100290 and CVE-2026-126765 (low).
-- **Admin UI build tools** (development only, not shipped): minimatch 11.0.9 (CVE-2026-140008), glob 14.0.6
-  (CVE-2026-137196), cross-spawn 7.1.0 (CVE-2026-137199, Windows only).
+  CVE-2026-115819, CVE-2026-121758, CVE-2026-124024 (medium), CVE-2026-100290 and CVE-2026-126765 (low), and
+  then CVE-2026-136270 (high) and CVE-2026-146838 (medium).
+- **Development and training tools** (not shipped in any image): minimatch 11.0.10 (CVE-2026-140008,
+  CVE-2026-141514), glob 14.0.6 (CVE-2026-137196), cross-spawn 7.1.1 (CVE-2026-137199, CVE-2026-137197; Windows
+  only) for the admin UI build; filelock 4.3.0 (30 CVEs, 5 medium) in train/ and bench/.
 
 ### Documentation
 
@@ -26,7 +41,7 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 ### Changed
 
 - **Dependencies** (RF-f5453ca5, PRs #205, #208, #209):
-  - Go modules: golang.org/x crypto v0.59.0, net v0.63.0, oauth2 v0.38.0, sync v0.25.0, text v0.44.0, sys v0.50.0;
+  - Go modules: golang.org/x crypto v0.60.0, net v0.64.0 (see Security), oauth2 v0.38.0, sync v0.25.0, text v0.44.0, sys v0.50.0;
     fasthttp 1.79.0; pgx 5.13.0; etree 1.8.1; goldmark 1.8.7.
   - Images: chainguard/static at a newer digest.
   - Admin UI and TypeScript examples: npm minor and patch updates.
@@ -1894,7 +1909,8 @@ First release.
 - List endpoints still answer the older `{"data": [...]}` shape when called
   without `limit` and `cursor`; use the paginated form.
 
-[Unreleased]: https://github.com/guard-spec/guard-spec/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/guard-spec/guard-spec/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/guard-spec/guard-spec/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/guard-spec/guard-spec/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/guard-spec/guard-spec/compare/v0.10.0...v0.10.2
 [0.10.0]: https://github.com/guard-spec/guard-spec/compare/v0.9.0...v0.10.0

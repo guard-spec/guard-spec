@@ -101,6 +101,8 @@ curl -s localhost:8080/readyz | jq .detector        # 6. or https://<GATEWAY_HOS
   production default, a failed pull stops `up` before the new gateway
   starts). With `L2_MODEL` / `L3_MODEL` pinned, the gateway
   keeps the pinned version.
+- **v0.11.1 is a security patch** (Go 1.26.12, golang.org/x/net v0.64.0, patched glibc in the gateway image). No
+  migration and no configuration change.
 - **v0.11.0 changes the recommended classifier from v8e to v8g.**
   - `models-init` pulls v8g before the gateway starts.
   - A gateway without `models-init` keeps using the newest installed former default (v8e, else v3b), with a warning
