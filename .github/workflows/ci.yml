@@ -201,7 +201,9 @@ jobs:
           sh deploy/postgres/set-app-password.sh
       # Unit and integration tests together: this is the statement coverage
       # reported for the OpenSSF Best Practices badge (docs/openssf-best-practices.md).
-      - run: go test -race -tags integration -covermode=atomic -coverprofile=coverage.out ./...
+      # Coverage under -race slows the heaviest packages (internal/outputguard)
+      # close to the default 10-minute test timeout, hence -timeout 30m.
+      - run: go test -race -tags integration -timeout 30m -covermode=atomic -coverprofile=coverage.out ./...
       - name: Coverage summary
         run: |
           total=$(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')
