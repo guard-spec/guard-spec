@@ -67,9 +67,10 @@ fi
 sh build/onnx-deps.sh "$WORK/onnx" linux amd64 gpu > "$OUT_DIR/onnx-deps.log" 2>&1 || { cat "$OUT_DIR/onnx-deps.log"; exit 1; }
 export ONNXRUNTIME_LIB=$WORK/onnx/lib/libonnxruntime.so CGO_ENABLED=1 CGO_LDFLAGS=-L$WORK/onnx/lib
 # CUDA 12 runtime libraries for ONNX Runtime's gpu_cuda12 build, from NVIDIA's
-# pip wheels (the VM's own torch may use another CUDA major).
-python3 -m pip install -q --target "$WORK/cu12" nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 \
-  nvidia-cudnn-cu12 nvidia-cufft-cu12 nvidia-curand-cu12 > "$OUT_DIR/pip.log" 2>&1 || { tail -20 "$OUT_DIR/pip.log"; exit 1; }
+# pip wheels (the VM's own torch may use another CUDA major), pinned by hash in
+# bench/gpu/requirements-cu12.txt.
+python3 -m pip install -q --require-hashes --target "$WORK/cu12" -r bench/gpu/requirements-cu12.txt \
+  > "$OUT_DIR/pip.log" 2>&1 || { tail -20 "$OUT_DIR/pip.log"; exit 1; }
 LD_LIBRARY_PATH=$(find "$WORK/cu12/nvidia" -maxdepth 2 -name lib -type d | paste -sd: -)${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 export LD_LIBRARY_PATH
 CUDA_VERSION=$(ls -d "$WORK"/cu12/nvidia_cuda_runtime_cu12-*.dist-info | sed 's/.*cu12-\(.*\)\.dist-info/\1/')

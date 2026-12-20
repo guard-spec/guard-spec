@@ -16,7 +16,7 @@ exists. What you can check:
 | `ghcr.io/guard-spec/guard-spec-control-plane` | cosign (GoReleaser) | SPDX 2.3 per platform | SLSA v1 per platform (`mode=max`) from the release after v0.2.0; minimal (no builder id) up to v0.2.0 |
 | Release archives (`guard-spec_<version>_<os>_<arch>.tar.gz`) | `checksums.txt` + `checksums.txt.sigstore.json` | `<archive>.sbom.json` (SPDX, syft) | SLSA v1, `guard-spec_<version>.intoto.jsonl` (GitHub artifact attestation), from the release after v0.3.0 |
 | Linux `_onnx` archives | `checksums-onnx.txt` + `checksums-onnx.txt.sigstore.json` | `<archive>.sbom.json` | the same attestation |
-| Models | SHA-256 pinned in `models/manifest.yaml` (and `build/gateway-full.l2.sha256` for the image); a model release signed by the Sign model release workflow carries `SHA256SUMS` + `SHA256SUMS.sigstore.json` | — | — (trained outside CI) |
+| Models | SHA-256 pinned in `models/manifest.yaml` (and `build/gateway-full.l2.sha256` for the image); a model release signed by the Sign model release workflow carries `SHA256SUMS` + `SHA256SUMS.sigstore.json` | — | no build provenance (trained outside CI); an in-toto release attestation, `guardspec-classifier-<version>.release.intoto.jsonl`, for releases signed after 2026-12-20 |
 
 You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
 2.4 or newer (the outputs below are from cosign v3.1.4), `docker buildx`
@@ -222,9 +222,20 @@ cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
 sha256sum -c SHA256SUMS
 ```
 
+The same run writes an in-toto release attestation
+(`https://in-toto.io/attestation/release/v0.1`) over the files of
+`SHA256SUMS`, stored in the repository's attestations and attached as
+`guardspec-classifier-<version>.release.intoto.jsonl`:
+
+```bash
+gh attestation verify model_int8.onnx -R guard-spec/guard-spec \
+  --predicate-type https://in-toto.io/attestation/release/v0.1 \
+  --signer-workflow guard-spec/guard-spec/.github/workflows/sign-model-release.yml
+```
+
 The models are trained outside GitHub Actions, so they have no build
-provenance; the signature says only that the files are the ones the
-manifest pins.
+provenance; the signature and the release attestation say only that the
+files are the ones the manifest pins, published by that workflow.
 
 ## What this does not prove
 
