@@ -1,0 +1,7 @@
+# CUDA 12 runtime libraries for ONNX Runtime gpu_cuda12 on the Colab VM (colab_gpu_bench.sh).
+# Compile: uv pip compile --python-platform x86_64-manylinux_2_28 --python-version 3.13 --generate-hashes bench/gpu/requirements-cu12.in -o bench/gpu/requirements-cu12.txt
+nvidia-cuda-runtime-cu12
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+nvidia-cufft-cu12
+nvidia-curand-cu12

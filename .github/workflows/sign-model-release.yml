@@ -10,8 +10,12 @@ name: Sign model release
 # SHA256SUMS.sigstore.json to the release. A file that does not match its pin
 # fails the run and nothing is signed. Run it again after replacing a file.
 #
-# This is a signature, not build provenance: the model is trained outside
-# GitHub Actions, so no workflow can honestly claim to have built it. Verify:
+# It also writes an in-toto release attestation
+# (https://in-toto.io/attestation/release/v0.1) whose subjects are the files of
+# SHA256SUMS, stored in the repository's attestations and attached as
+# guardspec-classifier-<version>.release.intoto.jsonl. Both are statements about
+# the release, not build provenance: the model is trained outside GitHub
+# Actions, so no workflow can honestly claim to have built it. Verify:
 # docs/security/verifying-releases.md.
 
 on:
@@ -30,8 +34,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # attach the signature to the release
-      id-token: write   # cosign keyless signing through GitHub OIDC
+      contents: write       # attach the signature to the release
+      id-token: write       # cosign keyless signing through GitHub OIDC
+      attestations: write   # store the release attestation in the repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,3 +79,26 @@ jobs:
             cat SHA256SUMS
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Release attestation predicate
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          printf '{"purl":"pkg:github/%s@model-guardspec-classifier-%s","releaseId":"model-guardspec-classifier-%s"}\n' \
+            "$GITHUB_REPOSITORY" "$VERSION" "$VERSION" > "$RUNNER_TEMP/predicate.json"
+          cat "$RUNNER_TEMP/predicate.json"
+      - id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/out/SHA256SUMS
+          predicate-type: https://in-toto.io/attestation/release/v0.1
+          predicate-path: ${{ runner.temp }}/predicate.json
+      - name: Attach the release attestation
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          name="guardspec-classifier-$VERSION.release.intoto.jsonl"
+          cp "$BUNDLE" "$name"
+          gh release upload "model-guardspec-classifier-$VERSION" -R "$GITHUB_REPOSITORY" --clobber -- "$name"

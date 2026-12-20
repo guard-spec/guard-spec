@@ -1,0 +1,27 @@
+# OSV-Scanner configuration (also read by OpenSSF Scorecard's Vulnerabilities check).
+#
+# orjson 3.13.0 comes only through langsmith in this directory's uv.lock,
+# an integration example that no image or release archive ships. The advisories
+# below have no fixed orjson release yet (fixed only on its main branch). Upgrade
+# orjson in that example and delete these entries when a release has the fix;
+# the dates make them expire so the next scan shows them again.
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403" # CVE-2026-111182, GHSA-8w9h-qcf8-jg86
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson, examples/python/langchain only (not shipped); no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4404" # CVE-2026-111186, GHSA-gxwc-9pfr-x84p
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson, examples/python/langchain only (not shipped); no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405" # CVE-2026-111189, GHSA-xx49-6mph-j9xm
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson, examples/python/langchain only (not shipped); no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406" # CVE-2026-120506, GHSA-x24x-6cph-g679
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson, examples/python/langchain only (not shipped); no fixed release yet"
