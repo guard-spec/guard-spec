@@ -9,6 +9,13 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies: go-oidc 3.22.0, golang-jwt 5.4.0, go-pdfium 1.21.6,
+  OpenTelemetry 1.48.0 (with grpc 1.85.0), fasthttp 1.81.0, go-redis 9.24.1,
+  goldmark 1.8.7; the postgres 17.11-alpine image at its rebuilt digest
+  (e5d2edd); GitHub Actions patch and minor updates.
+
 ## [0.11.1] - 2026-12-19
 
 A security patch: the gateway and control-plane images are rebuilt with Go 1.26.12, golang.org/x/net v0.64.0 and a
