@@ -199,7 +199,18 @@ jobs:
             -path migrations \
             -database "postgres://ps:${PGPASSWORD}@localhost:5432/guardspec?sslmode=disable" up
           sh deploy/postgres/set-app-password.sh
-      - run: go test -race -tags integration ./...
+      # Unit and integration tests together: this is the statement coverage
+      # reported for the OpenSSF Best Practices badge (docs/openssf-best-practices.md).
+      - run: go test -race -tags integration -covermode=atomic -coverprofile=coverage.out ./...
+      - name: Coverage summary
+        run: |
+          total=$(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')
+          echo "Statement coverage (unit + integration): $total" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage.out
+          retention-days: 30
 
   licenses:
     name: Third-party licenses
