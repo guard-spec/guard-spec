@@ -468,7 +468,6 @@ type fakeTelegram struct {
 	*httptest.Server
 	mu      sync.Mutex
 	offsets []float64
-	cancel  context.CancelFunc
 }
 
 func newFakeTelegram(t *testing.T) *fakeTelegram {

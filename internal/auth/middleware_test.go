@@ -37,7 +37,7 @@ func doJSON(t *testing.T, app *fiber.App, req *http.Request) (int, map[string]an
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	body, _ := io.ReadAll(resp.Body)
 	var m map[string]any
 	if len(body) > 0 {

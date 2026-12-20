@@ -264,7 +264,9 @@ func TestBuildFullDocument(t *testing.T) {
 		t.Fatal("no compressed content stream")
 	}
 	var length int
-	fmt.Sscanf(s[idx+len("<< /Filter /FlateDecode /Length "):], "%d", &length)
+	if _, err := fmt.Sscanf(s[idx+len("<< /Filter /FlateDecode /Length "):], "%d", &length); err != nil {
+		t.Fatalf("stream length: %v", err)
+	}
 	start := strings.Index(s[idx:], "stream\n") + idx + len("stream\n")
 	if got := string(inflate(t, pdf[start:start+length])); !strings.Contains(got, font.Encode("chào")) {
 		t.Errorf("inflated content = %q", got)

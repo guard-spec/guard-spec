@@ -171,7 +171,7 @@ func TestRunExemplars(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	var got []ml.Exemplar
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {
@@ -245,7 +245,7 @@ func TestFoldOfAndHelpers(t *testing.T) {
 	if len(seen) != 5 {
 		t.Errorf("folds used: %v", seen)
 	}
-	if foldOf("same", 5) != foldOf("same", 5) {
+	if a, b := foldOf("same", 5), foldOf("same", 5); a != b {
 		t.Error("foldOf is not stable")
 	}
 
