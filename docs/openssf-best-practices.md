@@ -130,6 +130,17 @@ Links are full URLs so they can be pasted into the form as they are.
 | `dynamic_analysis_enable_assertions` | Met | The race detector and fuzzers run with the test assertions enabled |
 | `dynamic_analysis_fixed` | Met | No open finding of medium or higher severity |
 
+## Silver: statement coverage
+
+`test_statement_coverage80`: Met. The Go test suite (unit and integration
+tests together, `go test -race -tags integration -covermode=atomic
+-coverprofile=coverage.out ./...` against Postgres and Valkey) covers 83.9% of
+statements, measured on 2026-12-20. The "Integration tests (Postgres)" job of
+https://github.com/guard-spec/guard-spec/blob/main/.github/workflows/ci.yml
+prints the figure in its job summary on every pull request and push to `main`,
+and uploads `coverage.out` as the `coverage` artifact. Measured with the Go
+toolchain's own coverage tool (FLOSS).
+
 ## Not met, or only the owner can answer
 
 - Nothing at the passing level is known to be unmet. The **owner** items
