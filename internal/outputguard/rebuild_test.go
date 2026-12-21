@@ -210,7 +210,13 @@ func TestBareURLStarts(t *testing.T) {
 		in := strings.Repeat("(www.a.com", tc.n) + "?q=1"
 		start := time.Now()
 		got := s.Text(in, Counts{})
-		if d := time.Since(start); d > 5*time.Second {
+		// Coverage instrumentation (the CI integration job) slows this loop
+		// about threefold; the bound only guards against a quadratic blow-up.
+		limit := 5 * time.Second
+		if testing.CoverMode() != "" {
+			limit = 15 * time.Second
+		}
+		if d := time.Since(start); d > limit {
 			t.Errorf("a stretch of %d bytes took %v", len(in), d)
 		}
 		if got != tc.want {

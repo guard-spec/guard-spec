@@ -27,7 +27,7 @@ may only pull from an internal registry.
 | or gateway-full | `ghcr.io/guard-spec/guard-spec-gateway-full:<version>` | gateway with the L2/L3 models inside: no model mirror needed |
 | Control plane image | `ghcr.io/guard-spec/guard-spec-control-plane:<version>` | control plane pods |
 | golang-migrate | `migrate/migrate:v4.20.1@sha256:76cc2074cb6642631f34a898ced71e6aeaa6b1a4d78c4daa743275a22e0c5be7` | `migrations.enabled` |
-| Postgres client | `postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b` | `dbRoles.enabled` |
+| Postgres client | `postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0` | `dbRoles.enabled` |
 | Models | the files of `models/manifest.yaml` (about 250 MB for the recommended L2 + L3) | `models.pull` |
 | Chart | `deploy/helm/guard-spec` of the release tag (also inside every release archive) | `helm install` |
 | Sigstore trusted root | `trusted_root.json` | offline signature checks |
@@ -56,7 +56,7 @@ for img in guard-spec-gateway guard-spec-control-plane; do   # + guard-spec-gate
 done
 # Third-party images: every platform, digest unchanged.
 skopeo copy --all docker://migrate/migrate:v4.20.1@sha256:76cc2074cb6642631f34a898ced71e6aeaa6b1a4d78c4daa743275a22e0c5be7 oci:out/migrate:v4.20.1
-skopeo copy --all docker://postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b oci:out/postgres:17.11-alpine
+skopeo copy --all docker://postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 oci:out/postgres:17.11-alpine
 
 # Models: the recommended versions, every file checked against the manifest
 # (the release archive's models tool has the release's manifest built in;
