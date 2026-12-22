@@ -13,11 +13,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "openai": "7.57.0"
+    "openai": "7.79.0"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   }
 }
