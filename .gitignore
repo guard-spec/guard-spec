@@ -52,3 +52,6 @@ web/playwright-report/
 web/blob-report/
 web/dist/*
 !web/dist/index.html
+spaces/demo/node_modules/
+spaces/demo/dist/
+spaces/demo/model/

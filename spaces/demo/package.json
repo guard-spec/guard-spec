@@ -1,0 +1,16 @@
+{
+  "name": "guardspec-classifier-demo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Static Hugging Face Space: guardspec-classifier in the browser",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-web": "1.31.1"
+  }
+}
