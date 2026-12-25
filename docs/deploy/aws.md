@@ -129,7 +129,7 @@ export GUARDSPEC_APP_PASSWORD="$(aws secretsmanager get-secret-value \
 docker run --rm -e PGPASSWORD -e GUARDSPEC_APP_PASSWORD \
   -e PGHOST="$DB_HOST" -e PGUSER=gsowner -e PGDATABASE=guardspec -e PGSSLMODE=require \
   -v "$PWD/deploy/postgres/set-app-password.sh:/set-app-password.sh:ro" \
-  --entrypoint /bin/sh postgres:17.11-alpine /set-app-password.sh
+  --entrypoint /bin/sh postgres:17.12-alpine /set-app-password.sh
 # guardspec_app password set
 ```
 

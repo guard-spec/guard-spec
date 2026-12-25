@@ -496,7 +496,7 @@ the release tag (for `migrations/`, `docker-compose.yml` and the chart).
 | `ghcr.io/guard-spec/guard-spec-gateway-full:0.11.1` | gateway with models inside (instead of the one above) |
 | `ghcr.io/guard-spec/guard-spec-control-plane:0.11.1` | control plane |
 | `migrate/migrate:v4.20.1` | migrations |
-| `postgres:17.11-alpine` | Postgres in compose, `db-roles`, the chart's `dbRoles` job |
+| `postgres:17.12-alpine` | Postgres in compose, `db-roles`, the chart's `dbRoles` job |
 
 Copy them to an internal registry with all platforms, for example with
 `crane copy` or `skopeo copy --all`, and verify the signatures before you do
@@ -517,8 +517,8 @@ services:
   models-pull:   {image: <your-registry>/guard-spec/guard-spec-gateway:0.11.1}
   control-plane: {image: <your-registry>/guard-spec/guard-spec-control-plane:0.11.1}
   migrate:       {image: <your-registry>/migrate/migrate:v4.20.1}
-  db-roles:      {image: <your-registry>/library/postgres:17.11-alpine}
-  postgres:      {image: <your-registry>/library/postgres:17.11-alpine}
+  db-roles:      {image: <your-registry>/library/postgres:17.12-alpine}
+  postgres:      {image: <your-registry>/library/postgres:17.12-alpine}
 ```
 
 ```bash

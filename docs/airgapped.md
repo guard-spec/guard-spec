@@ -27,7 +27,7 @@ may only pull from an internal registry.
 | or gateway-full | `ghcr.io/guard-spec/guard-spec-gateway-full:<version>` | gateway with the L2/L3 models inside: no model mirror needed |
 | Control plane image | `ghcr.io/guard-spec/guard-spec-control-plane:<version>` | control plane pods |
 | golang-migrate | `migrate/migrate:v4.20.1@sha256:76cc2074cb6642631f34a898ced71e6aeaa6b1a4d78c4daa743275a22e0c5be7` | `migrations.enabled` |
-| Postgres client | `postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0` | `dbRoles.enabled` |
+| Postgres client | `postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325` | `dbRoles.enabled` |
 | Models | the files of `models/manifest.yaml` (about 250 MB for the recommended L2 + L3) | `models.pull` |
 | Chart | `deploy/helm/guard-spec` of the release tag (also inside every release archive) | `helm install` |
 | Sigstore trusted root | `trusted_root.json` | offline signature checks |
@@ -56,7 +56,7 @@ for img in guard-spec-gateway guard-spec-control-plane; do   # + guard-spec-gate
 done
 # Third-party images: every platform, digest unchanged.
 skopeo copy --all docker://migrate/migrate:v4.20.1@sha256:76cc2074cb6642631f34a898ced71e6aeaa6b1a4d78c4daa743275a22e0c5be7 oci:out/migrate:v4.20.1
-skopeo copy --all docker://postgres:17.11-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0 oci:out/postgres:17.11-alpine
+skopeo copy --all docker://postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 oci:out/postgres:17.12-alpine
 
 # Models: the recommended versions, every file checked against the manifest
 # (the release archive's models tool has the release's manifest built in;
@@ -93,7 +93,7 @@ for img in guard-spec-gateway guard-spec-control-plane; do
     --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER"
 done
 skopeo copy --all oci:out/migrate:v4.20.1 docker://$REG/migrate:v4.20.1
-skopeo copy --all oci:out/postgres:17.11-alpine docker://$REG/postgres:17.11-alpine
+skopeo copy --all oci:out/postgres:17.12-alpine docker://$REG/postgres:17.12-alpine
 
 # The SBOM and provenance stay readable from the mirror:
 docker buildx imagetools inspect "$REG/guard-spec-gateway:$V" --format '{{json .Provenance}}' | head
@@ -147,7 +147,7 @@ dbRoles:
   enabled: true
   image:
     repository: registry.internal/guard-spec/postgres
-    tag: 17.11-alpine
+    tag: 17.12-alpine
 models:
   persistence:
     enabled: false       # each pod pulls into its own emptyDir; or keep a claim

@@ -91,7 +91,7 @@ dbRoles:
   enabled: false
   image:
     repository: postgres
-    tag: 17.11-alpine
+    tag: 17.12-alpine
     pullPolicy: IfNotPresent
   # Pod securityContext of the job; the container uses securityContext below.
   # Without runAsUser here the chart adds runAsUser: 70 (the postgres user of

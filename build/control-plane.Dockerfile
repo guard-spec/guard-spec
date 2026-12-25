@@ -28,7 +28,7 @@ RUN CGO_ENABLED=0 GOOS=linux \
 # --- runtime image ---
 # Chainguard static (Wolfi): CA certificates, tzdata and passwd only; no
 # shell. Same nonroot user (65532) as distroless/static had.
-FROM cgr.dev/chainguard/static:latest@sha256:8658e9eaeb2294fa0e49b0667f7d66b4e21fa7690b8d2a4c30cd1d013ceb9eb7
+FROM cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
 
 WORKDIR /app
 COPY --from=builder /out/control-plane /out/doctor ./
