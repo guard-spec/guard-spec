@@ -1,0 +1,32 @@
+# OSV-Scanner configuration (also read by OpenSSF Scorecard's Vulnerabilities check).
+#
+# The demo Space installs gradio, which needs orjson and pillow. The advisories
+# below have no fixed release yet. The Space holds no secrets or user data: it
+# downloads the public model and scores the text typed into it. Pillow's
+# ImageMath is never called. Upgrade and delete these entries when a release
+# has the fix; the dates make them expire so the next scan shows them again.
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403" # CVE-2026-111182, GHSA-8w9h-qcf8-jg86
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson via gradio in the demo Space; no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4404" # CVE-2026-111186, GHSA-gxwc-9pfr-x84p
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson via gradio in the demo Space; no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405" # CVE-2026-111189, GHSA-xx49-6mph-j9xm
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson via gradio in the demo Space; no fixed release yet"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406" # CVE-2026-120506, GHSA-x24x-6cph-g679
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "orjson via gradio in the demo Space; no fixed release yet"
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9" # CVE-2026-137940
+ignoreUntil = 2027-01-31T00:00:00Z
+reason = "pillow via gradio in the demo Space; ImageMath is not used; no fixed release yet"
