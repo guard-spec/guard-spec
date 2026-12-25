@@ -9,7 +9,25 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 ## [Unreleased]
 
+### Added
+
+- A demo on Hugging Face Spaces,
+  [guard-spec/guardspec-classifier-demo](https://huggingface.co/spaces/guard-spec/guardspec-classifier-demo):
+  paste a text and see the L2 score and decision of guardspec-classifier v8g,
+  computed as in the gateway (256-token windows with a 64-token overlap,
+  batches of 8, Platt calibration, block at 0.85; matches the gateway's Go
+  code to within 1e-6 on 12 English and Vietnamese texts). Source in
+  `spaces/demo/`, published by the manual `publish-space.yml` workflow, which
+  first checks that the pinned model revision is the manifest's recommended
+  one.
+- The v8g model card lists its evaluation results in `model-index`, so the
+  Hugging Face page shows them, and links to the demo.
+
 ### Changed
+
+- README and README.vi: a shorter opening (one row of badges, the demo link,
+  the context diagram, a two-command quick start); the other badges are in a
+  collapsed block.
 
 - Dependencies: go-oidc 3.22.0, golang-jwt 5.4.0, go-pdfium 1.21.6,
   OpenTelemetry 1.48.0 (with grpc 1.85.0), fasthttp 1.81.0, go-redis 9.24.1,

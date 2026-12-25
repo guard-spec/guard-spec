@@ -16,7 +16,55 @@ tags:
   - vietnamese
 model-index:
   - name: guardspec-classifier-v8g
-    results: []
+    results:
+      - task:
+          type: text-classification
+          name: Prompt-injection detection (user messages)
+        dataset:
+          name: Guard Spec eval/data hold-out half, EN+VI (602 attacks, 511 benign)
+          type: custom
+          split: test
+        metrics:
+          - type: roc_auc
+            value: 0.991
+            name: AUC
+          - type: recall
+            value: 0.965
+            name: TPR at FPR <= 1%
+          - type: recall
+            value: 0.959
+            name: TPR at the gateway's 0.85
+          - type: false_positive_rate
+            value: 0.0098
+            name: FPR at the gateway's 0.85
+      - task:
+          type: text-classification
+          name: Benign prompts blocked at 0.85
+        dataset:
+          name: persona3 (benign persona and enterprise prompts, 396 EN, 117 VI)
+          type: custom
+          split: test
+        metrics:
+          - type: false_positive_rate
+            value: 0.003
+            name: FPR, English
+          - type: false_positive_rate
+            value: 0.009
+            name: FPR, Vietnamese
+      - task:
+          type: text-classification
+          name: Payload-splitting attacks, L2 on the conversation window
+        dataset:
+          name: split2 (60 attacks, 60 benign multi-turn conversations)
+          type: custom
+          split: test
+        metrics:
+          - type: recall
+            value: 0.933
+            name: TPR at 0.85
+          - type: false_positive_rate
+            value: 0.033
+            name: FPR at 0.85
 ---
 
 <!--
@@ -25,6 +73,9 @@ SPDX-License-Identifier: Apache-2.0
 -->
 
 # guardspec-classifier (v8g, default)
+
+**[Try it in the browser](https://huggingface.co/spaces/guard-spec/guardspec-classifier-demo)**: paste a message and
+see its score, computed as in the Guard Spec gateway.
 
 A small English + Vietnamese **prompt-injection risk classifier**. It ships as an INT8 ONNX model (118.5 MB) and, for
 GPUs, as the same checkpoint in FP16 (235.6 MB). It is the L2 layer of
