@@ -1,12 +1,14 @@
 name: Publish demo Space
 
-# Manual. Uploads spaces/demo (app.py, requirements.txt, README.md) to the
-# Hugging Face Space that lets people try guardspec-classifier in the browser,
-# and creates the Space (Gradio SDK, free CPU) if it does not exist. Before the
-# upload it checks that the model revision pinned in app.py is the revision of
+# Manual. Publishes spaces/demo, a static page that runs guardspec-classifier
+# in the visitor's browser, to a Hugging Face Space, and creates the Space
+# (static SDK, free for organizations) if it does not exist. Before the upload
+# it checks that the model revision pinned in site/app.mjs is the revision of
 # the classifier models/manifest.yaml recommends, so the demo scores what the
-# gateway runs by default. Needs the repository secret HF_TOKEN with write
-# access to the Hugging Face org, as publish-model.yml does.
+# gateway runs by default, runs the tests (with the parity test against the
+# gateway's scores on the pinned model) and builds dist/. Needs the repository
+# secret HF_TOKEN with write access to the Hugging Face org, as
+# publish-model.yml does.
 
 on:
   workflow_dispatch:
@@ -33,10 +35,34 @@ jobs:
         run: |
           # The revision of the recommended guardspec-classifier in models/manifest.yaml.
           want=$(awk '/^  - name: /{n=$3; r=""; rec=0} /^    revision: /{gsub(/"/,"",$2); r=$2} /^    recommended: true/{rec=1} rec && r!="" && n=="guardspec-classifier"{print r; exit}' models/manifest.yaml)
-          have=$(sed -n 's/^REVISION = os.environ.get("MODEL_REVISION", "\([0-9a-f]*\)")$/\1/p' spaces/demo/app.py)
+          have=$(sed -n 's/^const REVISION = "\([0-9a-f]*\)";$/\1/p' spaces/demo/site/app.mjs)
           echo "manifest: $want"
-          echo "app.py:   $have"
-          [ -n "$want" ] && [ "$want" = "$have" ] || { echo "::error::spaces/demo/app.py pins $have, the manifest recommends $want"; exit 1; }
+          echo "app.mjs:  $have"
+          [ -n "$want" ] && [ "$want" = "$have" ] || { echo "::error::spaces/demo/site/app.mjs pins $have, the manifest recommends $want"; exit 1; }
+          echo "REVISION=$have" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+      - name: Install publish tools
+        # Every package pinned by version and SHA-256 (train/hf/requirements-publish.in).
+        run: python3 -m pip install --quiet --require-hashes -r train/hf/requirements-publish.txt
+      - name: Test and build
+        working-directory: spaces/demo
+        run: |
+          npm ci --ignore-scripts
+          # The model at the pinned revision, for the parity test.
+          python3 - <<'EOF'
+          import os
+          from huggingface_hub import snapshot_download
+
+          snapshot_download("guard-spec/guardspec-classifier", revision=os.environ["REVISION"],
+                            local_dir="model", allow_patterns=["model_int8.onnx", "tokenizer.json", "config.json",
+                                                               "thresholds.json", "calibration.json"])
+          EOF
+          (cd model && grep -E ' (model_int8.onnx|tokenizer.json|config.json|thresholds.json|calibration.json)$' \
+            ../../../train/hf/v8g/SHA256SUMS | sha256sum -c -)
+          MODEL_DIR=model npm test
+          npm run build
       - name: Upload to Hugging Face
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -45,19 +71,16 @@ jobs:
         run: |
           [ -n "$HF_TOKEN" ] || { echo "::error::the repository secret HF_TOKEN is not set"; exit 1; }
           case "$SPACE" in */*) ;; *) echo "::error::bad Space name: $SPACE"; exit 1 ;; esac
-          # Every package pinned by version and SHA-256 (train/hf/requirements-publish.in).
-          python3 -m pip install --quiet --require-hashes -r train/hf/requirements-publish.txt
           python3 - <<'EOF'
           import os
           from huggingface_hub import HfApi
 
           api = HfApi(token=os.environ["HF_TOKEN"])
           space = os.environ["SPACE"]
-          api.create_repo(space, repo_type="space", space_sdk="gradio",
+          api.create_repo(space, repo_type="space", space_sdk="static",
                           private=os.environ["PRIVATE"] == "true", exist_ok=True)
           info = api.upload_folder(
-              repo_id=space, repo_type="space", folder_path="spaces/demo",
-              allow_patterns=["app.py", "requirements.txt", "README.md"],
+              repo_id=space, repo_type="space", folder_path="spaces/demo/dist",
               commit_message=f"Publish from guard-spec/guard-spec@{os.environ['GITHUB_SHA'][:12]}",
           )
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:

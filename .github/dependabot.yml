@@ -46,11 +46,12 @@ updates:
       - dependency-name: postgres
         update-types: ["version-update:semver-major"]
 
-  # The admin UI and the TypeScript examples. Minor and patch updates come as
-  # one grouped pull request per directory; majors one by one.
+  # The admin UI, the demo Space and the TypeScript examples. Minor and patch
+  # updates come as one grouped pull request per directory; majors one by one.
   - package-ecosystem: npm
     directories:
       - /web
+      - /spaces/demo
       - /examples/typescript/openai-sdk
       - /examples/typescript/vercel-ai-sdk
     schedule:

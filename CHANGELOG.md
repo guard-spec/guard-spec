@@ -13,13 +13,19 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 - A demo on Hugging Face Spaces,
   [guard-spec/guardspec-classifier-demo](https://huggingface.co/spaces/guard-spec/guardspec-classifier-demo):
-  paste a text and see the L2 score and decision of guardspec-classifier v8g,
-  computed as in the gateway (256-token windows with a 64-token overlap,
-  batches of 8, Platt calibration, block at 0.85; matches the gateway's Go
-  code to within 1e-6 on 12 English and Vietnamese texts). Source in
+  paste a text and see the L2 score and decision of guardspec-classifier v8g.
+  **The model runs in the visitor's browser** (ONNX Runtime Web 1.31.1 and
+  tokenizers.js 0.2.0, served from the Space): nothing typed leaves the tab.
+  The page downloads the model from its pinned revision, checks each file's
+  SHA-256 and keeps it in the browser's cache. Scores are computed as in the
+  gateway (256-token windows with a 64-token overlap, batches of 8, Platt
+  calibration, block at 0.85): the browser tokenizer gives the gateway's tokens
+  on the 2,199 evaluation texts, and on 12 English and Vietnamese texts the
+  calibrated scores are within 0.003 of the gateway's, with the same decisions
+  (WebAssembly INT8 kernels differ slightly from native ones). Source in
   `spaces/demo/`, published by the manual `publish-space.yml` workflow, which
-  first checks that the pinned model revision is the manifest's recommended
-  one.
+  checks that the pinned model revision is the manifest's recommended one and
+  runs the parity test first.
 - The v8g model card lists its evaluation results in `model-index`, so the
   Hugging Face page shows them, and links to the demo.
 
