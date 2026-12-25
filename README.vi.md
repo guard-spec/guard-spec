@@ -1,28 +1,10 @@
 # Guard Spec
 
-[![Release](https://img.shields.io/github/v/release/guard-spec/guard-spec?sort=semver&label=release)](https://github.com/guard-spec/guard-spec/releases/latest)
-[![GitHub stars](https://img.shields.io/github/stars/guard-spec/guard-spec?logo=github)](https://github.com/guard-spec/guard-spec/stargazers)
-[![Hugging Face downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fguard-spec%2Fguardspec-classifier%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20downloads&logo=huggingface&logoColor=black&color=FFD21E)](https://huggingface.co/guard-spec/guardspec-classifier)
-[![License](https://img.shields.io/github/license/guard-spec/guard-spec)](LICENSE)
-[![CI](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/guard-spec/guard-spec/badge)](https://scorecard.dev/viewer/?uri=github.com/guard-spec/guard-spec)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16421/badge)](https://www.bestpractices.dev/projects/16421)
+[![Release](https://img.shields.io/github/v/release/guard-spec/guard-spec?sort=semver&label=release)](https://github.com/guard-spec/guard-spec/releases/latest) [![CI](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/guard-spec/guard-spec/badge)](https://scorecard.dev/viewer/?uri=github.com/guard-spec/guard-spec) [![Hugging Face downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fguard-spec%2Fguardspec-classifier%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20downloads&logo=huggingface&logoColor=black&color=FFD21E)](https://huggingface.co/guard-spec/guardspec-classifier) [![License](https://img.shields.io/github/license/guard-spec/guard-spec)](LICENSE)
 
-[![Go](https://img.shields.io/github/go-mod/go-version/guard-spec/guard-spec?logo=go&logoColor=white)](go.mod)
-[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.31-005CED?logo=onnx&logoColor=white)](docs/adr/0001-onnx-runtime.md)
-[![React](https://img.shields.io/badge/Admin_UI-React-61DAFB?logo=react&logoColor=black)](web/)
-[![Images](https://img.shields.io/badge/images-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/guard-spec/guard-spec/pkgs/container/guard-spec-gateway)
-[![Helm](https://img.shields.io/badge/Helm-chart-0F1689?logo=helm&logoColor=white)](deploy/helm/guard-spec)
-[![Model](https://img.shields.io/badge/model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/guard-spec/guardspec-classifier)
-
-[![Signed with cosign](https://img.shields.io/badge/signed-cosign-4B32C3?logo=sigstore&logoColor=white)](SECURITY.md#verifying-releases)
-[![SBOM](https://img.shields.io/badge/SBOM-SPDX-0A7BBB)](SECURITY.md#verifying-releases)
-[![SLSA provenance](https://img.shields.io/badge/SLSA-provenance-6A5ACD)](SECURITY.md#verifying-releases)
-[![Security policy](https://img.shields.io/badge/security-policy-2E7D32)](SECURITY.md)
-
-> English: [README.md](README.md) (bản đầy đủ, là tài liệu chính). Tài liệu: [guardspec.io/vi/docs](https://guardspec.io/vi/docs/).
+**[Thử classifier ngay trên trình duyệt](https://huggingface.co/spaces/guard-spec/guardspec-classifier-demo)** ·
+[Tài liệu](https://guardspec.io/vi/docs/) · [Bắt đầu nhanh](#bắt-đầu-nhanh) · English: [README.md](README.md)
+(bản đầy đủ, là tài liệu chính)
 
 Guard Spec là một gateway tự host, đặt giữa ứng dụng của bạn và một API LLM
 (tương thích OpenAI, hoặc Messages API của Anthropic), để chặn tấn công
@@ -32,12 +14,43 @@ câu trả lời của model (link rò rỉ dữ liệu, dữ liệu cá nhân, 
 trước khi đến người dùng. Viết bằng Go, chạy thành hai service cạnh Postgres,
 được xây dựng và đánh giá cho **tiếng Anh và tiếng Việt**.
 
+![Guard Spec đứng giữa ứng dụng AI, agent của bạn và nhà cung cấp LLM, kiểm tra mọi lời gọi và mọi câu trả lời](docs/images/diagram-context.vi.png)
+
+Chạy trên máy của bạn (Docker với Compose v2, `curl` và `jq`); script khởi động các image đã phát hành, tải các model
+đã kiểm SHA-256 và in thông tin đăng nhập admin:
+
+```bash
+git clone https://github.com/guard-spec/guard-spec.git && cd guard-spec
+scripts/quickstart.sh                         # DETECTOR_LAYERS=l1,l2 cho laptop hoặc VM nhỏ
+# sau đó: admin UI ở http://localhost:18081/ui/, API tương thích OpenAI ở http://localhost:8080/v1
+```
+
 Trạng thái: **v0.11.1, trước 1.0.** API và schema cơ sở dữ liệu còn có thể
 thay đổi. Hãy đọc phần [Mô hình bảo mật và giới hạn](#mô-hình-bảo-mật-và-giới-hạn)
 trước khi dùng.
 
 Câu hỏi và ý tưởng: [Discussions](https://github.com/guard-spec/guard-spec/discussions). Muốn góp sức? Bắt đầu với một
 [good first issue](https://github.com/guard-spec/guard-spec/labels/good%20first%20issue) và xem phần [Đóng góp](#đóng-góp).
+
+<details>
+<summary>Build, chuỗi cung ứng và công nghệ</summary>
+
+[![GitHub stars](https://img.shields.io/github/stars/guard-spec/guard-spec?logo=github)](https://github.com/guard-spec/guard-spec/stargazers)
+[![CodeQL](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16421/badge)](https://www.bestpractices.dev/projects/16421)
+[![Go](https://img.shields.io/github/go-mod/go-version/guard-spec/guard-spec?logo=go&logoColor=white)](go.mod)
+[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.31-005CED?logo=onnx&logoColor=white)](docs/adr/0001-onnx-runtime.md)
+[![React](https://img.shields.io/badge/Admin_UI-React-61DAFB?logo=react&logoColor=black)](web/)
+[![Images](https://img.shields.io/badge/images-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/guard-spec/guard-spec/pkgs/container/guard-spec-gateway)
+[![Helm](https://img.shields.io/badge/Helm-chart-0F1689?logo=helm&logoColor=white)](deploy/helm/guard-spec)
+[![Model](https://img.shields.io/badge/model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/guard-spec/guardspec-classifier)
+[![Signed with cosign](https://img.shields.io/badge/signed-cosign-4B32C3?logo=sigstore&logoColor=white)](SECURITY.md#verifying-releases)
+[![SBOM](https://img.shields.io/badge/SBOM-SPDX-0A7BBB)](SECURITY.md#verifying-releases)
+[![SLSA provenance](https://img.shields.io/badge/SLSA-provenance-6A5ACD)](SECURITY.md#verifying-releases)
+[![Security policy](https://img.shields.io/badge/security-policy-2E7D32)](SECURITY.md)
+
+</details>
 
 ## Tính năng
 
