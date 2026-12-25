@@ -165,7 +165,7 @@ export GUARDSPEC_APP_PASSWORD=<openssl rand -hex 24>
 docker run --rm -e PGHOST="$DB_HOST" -e PGUSER="$OWNER" -e PGDATABASE=guardspec \
   -e PGPASSWORD -e PGSSLMODE=verify-full -e GUARDSPEC_APP_PASSWORD \
   -v "$PWD/deploy/postgres/set-app-password.sh:/set-app-password.sh:ro" \
-  postgres:17.11-alpine sh /set-app-password.sh
+  postgres:17.12-alpine sh /set-app-password.sh
 # guardspec_app password set
 ```
 
@@ -199,7 +199,7 @@ keep `.env` (`MFA_ENC_KEY` above all: the 2FA secrets in the database are
 encrypted with it) with the same care. A logical dump as well:
 
 ```bash
-docker run --rm -e PGPASSWORD postgres:17.11-alpine \
+docker run --rm -e PGPASSWORD postgres:17.12-alpine \
   pg_dump -Fc "postgres://$OWNER@$DB_HOST:5432/guardspec?$PARAMS" > guardspec.dump
 ```
 

@@ -15,6 +15,24 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
   OpenTelemetry 1.48.0 (with grpc 1.85.0), fasthttp 1.81.0, go-redis 9.24.1,
   goldmark 1.8.7; the postgres 17.11-alpine image at its rebuilt digest
   (e5d2edd); GitHub Actions patch and minor updates.
+- Dependencies: golang.org/x/crypto 0.62.0, x/net 0.65.0, x/text 0.45.0,
+  go-pdfium 1.22.0, fasthttp 1.83.0; postgres 17.12-alpine (84962f8) in
+  compose, the Helm `dbRoles` job, CI and the air-gapped docs; CodeQL action
+  4.39.7; admin UI and TypeScript examples npm minor and patch updates.
+  `@dagrejs/dagre` stays at 3.1.3: 3.1.5 lays the Flow page out so that the
+  minimap covers the Client node.
+
+### Security
+
+- The gateway and control-plane images use new Chainguard base digests
+  (glibc-dynamic 8d15485, static 9616212) with glibc 2.44-r38, which fixes
+  CVE-2026-146837 (medium) reported in #259. Trivy finds no vulnerability in
+  either base image.
+- `.vex/guard-spec.openvex.json` records CVE-2026-145808 (transformers 5.10.2,
+  `transformers serve`) as not affecting Guard Spec: transformers is used only
+  offline in `train/` and `bench/`, never in an image, and the serve command is
+  never run. The pin stays until the next training round, because 5.25.0 needs
+  tokenizers 0.23.
 
 ## [0.11.1] - 2026-12-19
 

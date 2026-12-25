@@ -53,7 +53,7 @@ COPY --from=builder /opt/onnx/LICENSE.onnxruntime /src/LICENSE /src/NOTICE /src/
 # built on Debian 12 (glibc 2.36) and run on the newer glibc of Wolfi. The
 # HEALTHCHECK, compose and Kubernetes use the binaries' own subcommands
 # (gateway health, models init, doctor copy-migrations) instead of scripts.
-FROM cgr.dev/chainguard/glibc-dynamic:latest@sha256:1b4cf2ab0f4b5757fa656026cc2aec75a823fd535f22aca7dc55249ffc3ed4d2
+FROM cgr.dev/chainguard/glibc-dynamic:latest@sha256:8d154854285799e1f29d173513103a977f92d5445dd67477cda6d81c63f6042d
 
 # ONNX Runtime CPU shared library (MIT), loaded by internal/onnx via dlopen.
 COPY --from=builder /opt/onnx/lib/libonnxruntime.so /usr/local/lib/
