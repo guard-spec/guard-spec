@@ -101,6 +101,8 @@ curl -s localhost:8080/readyz | jq .detector        # 6. or https://<GATEWAY_HOS
   production default, a failed pull stops `up` before the new gateway
   starts). With `L2_MODEL` / `L3_MODEL` pinned, the gateway
   keeps the pinned version.
+- **v0.11.2 is a security and dependency patch** (Chainguard base images with glibc 2.44-r38, postgres
+  17.12-alpine in compose and the Helm `dbRoles` job). No migration and no configuration change.
 - **v0.11.1 is a security patch** (Go 1.26.12, golang.org/x/net v0.64.0, patched glibc in the gateway image). No
   migration and no configuration change.
 - **v0.11.0 changes the recommended classifier from v8e to v8g.**

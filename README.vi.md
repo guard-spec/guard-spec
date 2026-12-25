@@ -25,7 +25,7 @@ scripts/quickstart.sh                         # DETECTOR_LAYERS=l1,l2 cho laptop
 # sau đó: admin UI ở http://localhost:18081/ui/, API tương thích OpenAI ở http://localhost:8080/v1
 ```
 
-Trạng thái: **v0.11.1, trước 1.0.** API và schema cơ sở dữ liệu còn có thể
+Trạng thái: **v0.11.2, trước 1.0.** API và schema cơ sở dữ liệu còn có thể
 thay đổi. Hãy đọc phần [Mô hình bảo mật và giới hạn](#mô-hình-bảo-mật-và-giới-hạn)
 trước khi dùng.
 
