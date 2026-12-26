@@ -32,7 +32,7 @@
 # default is the signed v0.10.0 release, pinned by the digest of its index, so a
 # build without the argument never pulls a moving tag. The release workflow
 # always passes the digest of the gateway image it has just built and signed.
-ARG GATEWAY_IMAGE=ghcr.io/guard-spec/guard-spec-gateway:0.11.0@sha256:649dd1a8cee92da3dd24d0cf4c1570272f3964eca1326b0424bf78280ee9c5bb
+ARG GATEWAY_IMAGE=ghcr.io/guard-spec/guard-spec-gateway:0.11.1@sha256:7be5b218ba97c77b9aabc0fc4a75db4ca998d8d3c46cd10bb2b0c47a57733272
 
 # Default for the `l2` build context: empty, so a build without
 # --build-context l2=... stops below with a clear message.

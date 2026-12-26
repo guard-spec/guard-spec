@@ -9,6 +9,17 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-26
+
+A security and dependency patch: new Chainguard base images with glibc 2.44-r38, and the dependency updates since
+0.11.1. Detection, models and configuration are unchanged. New: a demo that runs the classifier in the browser.
+
+### Upgrade notes
+
+- Pull the 0.11.2 images and restart, as for any release ([docs/upgrade.md](docs/upgrade.md)). No migration, no
+  configuration change; the default classifier stays v8g. Compose and the Helm `dbRoles` job now use
+  postgres 17.12-alpine.
+
 ### Added
 
 - A demo on Hugging Face Spaces,
@@ -29,34 +40,30 @@ Before 1.0, minor versions may contain breaking changes; they are listed under
 - The v8g model card lists its evaluation results in `model-index`, so the
   Hugging Face page shows them, and links to the demo.
 
-### Changed
-
-- README and README.vi: a shorter opening (one row of badges, the demo link,
-  the context diagram, a two-command quick start); the other badges are in a
-  collapsed block.
-
-- Dependencies: go-oidc 3.22.0, golang-jwt 5.4.0, go-pdfium 1.21.6,
-  OpenTelemetry 1.48.0 (with grpc 1.85.0), fasthttp 1.81.0, go-redis 9.24.1,
-  goldmark 1.8.7; the postgres 17.11-alpine image at its rebuilt digest
-  (e5d2edd); GitHub Actions patch and minor updates.
-- Dependencies: golang.org/x/crypto 0.62.0, x/net 0.65.0, x/text 0.45.0,
-  go-pdfium 1.22.0, fasthttp 1.83.0; postgres 17.12-alpine (84962f8) in
-  compose, the Helm `dbRoles` job, CI and the air-gapped docs; CodeQL action
-  4.39.7; admin UI and TypeScript examples npm minor and patch updates.
-  `@dagrejs/dagre` stays at 3.1.3: 3.1.5 lays the Flow page out so that the
-  minimap covers the Client node.
-
 ### Security
 
-- The gateway and control-plane images use new Chainguard base digests
-  (glibc-dynamic 8d15485, static 9616212) with glibc 2.44-r38, which fixes
-  CVE-2026-146837 (medium) reported in #259. Trivy finds no vulnerability in
-  either base image.
-- `.vex/guard-spec.openvex.json` records CVE-2026-145808 (transformers 5.10.2,
-  `transformers serve`) as not affecting Guard Spec: transformers is used only
-  offline in `train/` and `bench/`, never in an image, and the serve command is
-  never run. The pin stays until the next training round, because 5.25.0 needs
-  tokenizers 0.23.
+- **New Chainguard base images** for the gateway and the control plane (RF-b6d44bb5, #260): glibc-dynamic 8d15485 and
+  static 9616212, with glibc 2.44-r38, which fixes CVE-2026-146837 (medium) reported in #259. Trivy finds no
+  vulnerability in either base image.
+- `.vex/guard-spec.openvex.json` records CVE-2026-145808 (transformers 5.10.2, `transformers serve`) as not affecting
+  Guard Spec: transformers is used only offline in `train/` and `bench/`, never in an image, and the serve command is
+  never run. The pin stays until the next training round, because 5.25.0 needs tokenizers 0.23.
+
+### Changed
+
+- **README and README.vi**: a shorter opening (one row of badges, the demo link, the context diagram, a two-command
+  quick start); the other badges are in a collapsed block.
+- **Dependencies** (RF-2de8725e, RF-b6d44bb5; PRs #253, #260):
+  - Go modules: golang.org/x crypto 0.62.0, net 0.65.0, text 0.45.0, sys 0.51.0; go-oidc 3.22.0; golang-jwt 5.4.0;
+    go-pdfium 1.22.0; OpenTelemetry 1.48.0 (with grpc 1.85.0); fasthttp 1.83.0; go-redis 9.24.1.
+  - Images: postgres 17.12-alpine (84962f8) in compose, the Helm `dbRoles` job, CI and the air-gapped docs.
+  - Admin UI and TypeScript examples: npm minor and patch updates. `@dagrejs/dagre` stays at 3.1.3: 3.1.5 lays the
+    Flow page out so that the minimap covers the Client node.
+  - GitHub Actions: patch and minor updates, CodeQL action 4.39.7.
+- **Model releases carry an in-toto release attestation** over `SHA256SUMS`
+  (`guardspec-classifier-<version>.release.intoto.jsonl`, RF-4e2b2474); see docs/security/verifying-releases.md.
+- **Tests:** more unit and integration tests for the control plane, alerts, auth, models and SIEM, and CI reports the
+  statement coverage of the integration job (RF-789daa71).
 
 ## [0.11.1] - 2026-12-19
 
@@ -1958,7 +1965,8 @@ First release.
 - List endpoints still answer the older `{"data": [...]}` shape when called
   without `limit` and `cursor`; use the paginated form.
 
-[Unreleased]: https://github.com/guard-spec/guard-spec/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/guard-spec/guard-spec/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/guard-spec/guard-spec/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/guard-spec/guard-spec/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/guard-spec/guard-spec/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/guard-spec/guard-spec/compare/v0.10.0...v0.10.2
